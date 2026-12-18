@@ -15,7 +15,7 @@ Generative AI is used to navigate and implement changes guided by a developer. A
 
 Build a career around the way you like to drive. Race, deliver cargo, run businesses, work shifts, buy and build cars, or take a different route through police work and off-road events.
 
-**v2.8.2-scf Public Release · BeamNG.drive 0.40.5**
+**v2.8.2-scf Public Release · BeamNG.drive 0.41**
 
 [Download v2.8.2-scf](https://github.com/RLS-Modding/rls_career_overhaul/releases/latest) · [Getting started](https://github.com/RLS-Modding/rls_career_overhaul/wiki/Installation) · [Wiki](https://github.com/RLS-Modding/rls_career_overhaul/wiki) · [Report a bug](https://github.com/RLS-Modding/rls_career_overhaul/issues)
 

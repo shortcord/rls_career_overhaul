@@ -6,6 +6,7 @@ M.businessType = "racingTeam"
 
 M.racingTeamBlacklistedModels = {
   atv = true,
+  car_crusher = true,
   citybus = true,
   lansdale = true,
   md_series = true,

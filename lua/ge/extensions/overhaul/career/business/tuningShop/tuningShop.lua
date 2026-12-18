@@ -24,6 +24,7 @@ updateIntervals.UPDATE_INTERVAL_COSTS = 5.0
 
 local blacklistedModels = {
   atv = true,
+  car_crusher = true,
   citybus = true,
   lansdale = true,
   md_series = true,

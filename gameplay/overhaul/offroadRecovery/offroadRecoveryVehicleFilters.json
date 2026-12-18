@@ -71,7 +71,7 @@
     "priority": 35,
     "filter": {
       "whiteList": {"Type": ["Trailer"]},
-      "blackList": {"model_key": ["frameless_dump"]}
+      "blackList": {"model_key": ["car_crusher", "frameless_dump"]}
     },
     "subFilters": []
   },

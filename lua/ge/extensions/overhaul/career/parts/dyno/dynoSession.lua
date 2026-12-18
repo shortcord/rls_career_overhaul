@@ -51,7 +51,8 @@ local DYNO_HUB_OPTIONS = {
       wheel_R_5 = "wheel_dyno_rls_R5",
       wheel_R_6 = "wheel_dyno_rls_R5",
       wheel_R_8 = "wheel_dyno_rls_R5",
-      wheel_R_centerlug = "wheel_dyno_rls_R5"
+      wheel_R_centerlug = "wheel_dyno_rls_R5",
+      wheel_RR_8 = "wheel_dyno_rls_RR5"
     }
   }
 }

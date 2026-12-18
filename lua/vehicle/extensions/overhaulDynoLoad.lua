@@ -8,7 +8,7 @@ local ownsRamp = false
 
 local function isDynoPart(origin)
   return type(origin) == "string" and (
-    origin == "wheel_dyno_rls_F5" or origin == "wheel_dyno_rls_R5"
+    origin == "wheel_dyno_rls_F5" or origin == "wheel_dyno_rls_R5" or origin == "wheel_dyno_rls_RR5"
     or origin:match("^dshub_dyno_[FR]_") ~= nil)
 end
 

@@ -2,9 +2,9 @@
 -- The session composes this per-load API so hardware rules stay separate from steering and cameras.
 local M = {}
 
--- Wheel slot names look like wheel_F_5 or wheel_R_centerlug; anything else is not a wheel slot.
+-- Wheel slot names look like wheel_F_5, wheel_R_centerlug or wheel_RR_8; anything else is not a wheel slot.
 local function asWheelSlotType(value)
-  if type(value) == "string" and value:match("^wheel_[FR]_.+$") then
+  if type(value) == "string" and value:match("^wheel_[FR]R?_.+$") then
     return value
   end
   return nil
@@ -18,7 +18,7 @@ local function getWheelSlotType(node, jbeamData)
   end
 
   if node and type(node.path) == "string" then
-    slotType = node.path:match("/(wheel_[FR]_[^/]+)/?$")
+    slotType = node.path:match("/(wheel_[FR]R?_[^/]+)/?$")
     if slotType then
       return slotType
     end
@@ -92,7 +92,7 @@ function M.create(inputs)
     local axle
     if slotType:match("^wheel_F_") then
       axle = "front"
-    elseif slotType:match("^wheel_R_") then
+    elseif slotType:match("^wheel_R") then
       axle = "rear"
     end
     if not axle then return true, 0 end

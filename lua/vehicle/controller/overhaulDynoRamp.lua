@@ -48,7 +48,7 @@ local function init()
   engine = powertrain.getDevice('mainEngine') or (powertrain.getDevicesByCategory('engine') or {})[1]
   for _, wheel in pairs(wheels.wheels or {}) do
     local origin = (v.data.wheels[wheel.cid] or {}).partOrigin or ''
-    if origin == 'wheel_dyno_rls_F5' or origin == 'wheel_dyno_rls_R5' or origin:match('^dshub_dyno_[FR]_') then
+    if origin == 'wheel_dyno_rls_F5' or origin == 'wheel_dyno_rls_R5' or origin == 'wheel_dyno_rls_RR5' or origin:match('^dshub_dyno_[FR]_') then
       hubs[wheel.name] = wheel
     else
       hubs = {}; return -- No absorber on stock or mixed road/dyno wheels.

@@ -30,7 +30,8 @@ end
 
 local function dynoAxle(origin)
   if origin == 'wheel_dyno_rls_F5' or origin == 'rls_hubdyno_case_F' then return 'F' end
-  if origin == 'wheel_dyno_rls_R5' or origin == 'rls_hubdyno_case_R' then return 'R' end
+  if origin == 'wheel_dyno_rls_R5' or origin == 'rls_hubdyno_case_R'
+      or origin == 'wheel_dyno_rls_RR5' or origin == 'rls_hubdyno_case_RR' then return 'R' end
 end
 
 local function walk(node, fn)
@@ -43,7 +44,7 @@ local function dynoAxlesIn(partsTree)
   local axles = {}
   walk(partsTree, function(node)
     if node.chosenPartName == 'wheel_dyno_rls_F5' then axles.F = true end
-    if node.chosenPartName == 'wheel_dyno_rls_R5' then axles.R = true end
+    if node.chosenPartName == 'wheel_dyno_rls_R5' or node.chosenPartName == 'wheel_dyno_rls_RR5' then axles.R = true end
   end)
   return axles
 end
@@ -115,7 +116,7 @@ local function applyHubOffsets(nodes)
     if axle and node.rlsDynoHubOffset then
       node.pos.x = node.pos.x + node.rlsDynoHubOffset
     end
-    if axle and node.name and node.name:match('^[fr]wdb[23]') then
+    if axle and node.name and node.name:match('^[fr]r?wdb[23]') then
       floors[axle] = math.min(floors[axle] or math.huge, node.pos.z)
     end
   end
@@ -125,7 +126,7 @@ end
 local function lowerBearingNodes(nodes, floors, floor)
   for _, node in pairs(nodes) do
     local axle = dynoAxle(node.partOrigin)
-    if axle and node.name and node.name:match('^[fr]wdb[23]') then
+    if axle and node.name and node.name:match('^[fr]r?wdb[23]') then
       node.pos.z = node.pos.z + floor - floors[axle]
     end
   end
@@ -170,8 +171,9 @@ end
 local function dropToGround(id, state, veh, data, pos)
   local correction = -math.huge
   for _, node in pairs(data.vdata.nodes or {}) do
-    if node.name and node.name:match('^[fr]wdb[23]') and
-        (node.partOrigin == 'wheel_dyno_rls_F5' or node.partOrigin == 'wheel_dyno_rls_R5') then
+    if node.name and node.name:match('^[fr]r?wdb[23]') and
+        (node.partOrigin == 'wheel_dyno_rls_F5' or node.partOrigin == 'wheel_dyno_rls_R5'
+          or node.partOrigin == 'wheel_dyno_rls_RR5') then
       local foot = pos + veh:getNodePosition(node.cid)
       local rayStart = foot + vec3(0,0,2)
       local distance = castRayStatic(rayStart, vec3(0,0,-1), 10)
